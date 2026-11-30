@@ -111,9 +111,7 @@ public class SirmedDataLoader : MonoBehaviour
     {
         if (ok)
         {
-            Debug.Log("Using updated data");
-
-            Debug.Log("Ok 200");
+            Debug.Log("Using updated data. OK 200");
             Debug.Log(data);
 
             dataScriptable.data = JsonUtility.FromJson<SirmedData>(data);

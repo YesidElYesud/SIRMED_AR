@@ -64,7 +64,7 @@ MonoBehaviour:
     ppFadeDuration: 1
     characterFill: 0.15
     characterRim: 0
-    cameraFarPlane: 55
+    cameraFarPlane: 70
     particlesToPlay: []
     particlesToStop:
     - particle: {fileID: 0}
@@ -83,11 +83,11 @@ MonoBehaviour:
     riverMulti: 4
     riverSmoothness: 0.7
     riverTargetSpeed: 1
-    riverTiling: {x: 0.25, y: 0.75}
-    riverAlpha: 0.525
+    riverTiling: {x: 0.5, y: 0.75}
+    riverAlpha: 0.65
     riverLOD: 5
     riverFlatLerp: 0
-    loftMulty: 0.5
+    loftMulty: 1
     loftCurveDepth: 1
     loftCurvePower: 10
     transitionDuration: 1
@@ -109,7 +109,7 @@ MonoBehaviour:
     ppFadeDuration: 1
     characterFill: 0.1
     characterRim: 0
-    cameraFarPlane: 55
+    cameraFarPlane: 70
     particlesToPlay: []
     particlesToStop:
     - particle: {fileID: 0}
@@ -128,11 +128,11 @@ MonoBehaviour:
     riverMulti: 4
     riverSmoothness: 0.7
     riverTargetSpeed: 1
-    riverTiling: {x: 0.25, y: 0.75}
-    riverAlpha: 0.525
+    riverTiling: {x: 0.5, y: 0.75}
+    riverAlpha: 0.65
     riverLOD: 5
     riverFlatLerp: 0
-    loftMulty: 0.5
+    loftMulty: 1
     loftCurveDepth: 1
     loftCurvePower: 10
     transitionDuration: 1.5
@@ -154,7 +154,7 @@ MonoBehaviour:
     ppFadeDuration: 1
     characterFill: 0.15
     characterRim: 0.1
-    cameraFarPlane: 45
+    cameraFarPlane: 60
     particlesToPlay:
     - particle: {fileID: 0}
       rateOverTime: 216
@@ -177,11 +177,11 @@ MonoBehaviour:
     riverMulti: 8
     riverSmoothness: 0.8
     riverTargetSpeed: 2
-    riverTiling: {x: 0.3333333, y: 0.75}
-    riverAlpha: 0.65
+    riverTiling: {x: 0.5833333, y: 0.75}
+    riverAlpha: 0.75
     riverLOD: 5.1666665
     riverFlatLerp: 0.1
-    loftMulty: 0.6666666
+    loftMulty: 1.1666666
     loftCurveDepth: 2
     loftCurvePower: 10
     transitionDuration: 2
@@ -203,7 +203,7 @@ MonoBehaviour:
     ppFadeDuration: 1
     characterFill: 0.25
     characterRim: 0.25
-    cameraFarPlane: 35
+    cameraFarPlane: 50
     particlesToPlay:
     - particle: {fileID: 0}
       rateOverTime: 433
@@ -226,11 +226,11 @@ MonoBehaviour:
     riverMulti: 18
     riverSmoothness: 0.9
     riverTargetSpeed: 3
-    riverTiling: {x: 0.41666666, y: 0.75}
-    riverAlpha: 0.775
+    riverTiling: {x: 0.6666667, y: 0.75}
+    riverAlpha: 0.85
     riverLOD: 5.4
     riverFlatLerp: 0.25
-    loftMulty: 0.8333333
+    loftMulty: 1.3333333
     loftCurveDepth: 3
     loftCurvePower: 10
     transitionDuration: 1
@@ -252,7 +252,7 @@ MonoBehaviour:
     ppFadeDuration: 1
     characterFill: 0.4
     characterRim: 0.5
-    cameraFarPlane: 25
+    cameraFarPlane: 40
     particlesToPlay:
     - particle: {fileID: 0}
       rateOverTime: 650
@@ -275,11 +275,11 @@ MonoBehaviour:
     riverMulti: 30
     riverSmoothness: 1
     riverTargetSpeed: 4
-    riverTiling: {x: 0.5, y: 0.75}
-    riverAlpha: 0.9
+    riverTiling: {x: 0.75, y: 0.75}
+    riverAlpha: 0.95
     riverLOD: 5.55
     riverFlatLerp: 0.5
-    loftMulty: 1
+    loftMulty: 1.5
     loftCurveDepth: 4
     loftCurvePower: 10
     transitionDuration: 0.8

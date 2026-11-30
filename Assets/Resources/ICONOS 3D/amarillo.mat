@@ -21,11 +21,10 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: amarillo
-  m_Shader: {fileID: -6465566751694194690, guid: d6aa5a6ec62a6c2458f333604f21daba, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: 1597b367204273d46877030a36c9ee69, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
-  - _TEXTURE_ORDER_SMOOTHNESS
+  m_ValidKeywords: []
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -124,6 +123,9 @@ Material:
     - _DstBlend: 0
     - _DstBlendAlpha: 0
     - _EnvironmentReflections: 1
+    - _FarPlane_Offset: -15
+    - _Far_plane_Fade: 10
+    - _Far_plane_Offset: -20
     - _GlossMapScale: 1
     - _Glossiness: 0.59999996
     - _GlossyReflections: 1
