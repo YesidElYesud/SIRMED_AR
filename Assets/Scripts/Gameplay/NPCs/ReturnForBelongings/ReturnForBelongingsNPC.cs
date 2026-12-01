@@ -1,5 +1,6 @@
 using SIRMED.Gameplay.Hotspots;
 using SIRMED.Gameplay.NPCs;
+using SIRMED.Managers;
 using UnityEngine;
 
 /// <summary>
@@ -22,6 +23,12 @@ using UnityEngine;
 /// (FirefighterNPC.BeginEscort), dice "Hizo lo correcto quedándose en la ruta…", y al cerrarlo el Director
 /// da S5 (el primer diálogo debe tener deferDirectorAdvice) y ella camina al punto de encuentro con el
 /// bombero detrás. Sin escort (Carlos) el flujo es el de arriba.
+///
+/// Por nivel (desde 2026-12-01): se ve desde visibleFromStage (N1) en reposo, sin poder tocarse
+/// (Collider y HotspotController apagados: no hay botón ni punto en el minimapa). Desde el nivel de su
+/// HotspotData.requiredStage (Carlos N3, Doña María N4) en adelante se activa el comportamiento de arriba.
+/// Animator: Bool "Alerta" (false = estado de reposo por defecto; true = pasa a asustada/MiraAlrededor).
+/// Sin ese parámetro el flujo funciona, pero en reposo se vería la animación de siempre.
 /// </summary>
 [RequireComponent(typeof(HotspotController))]
 public class ReturnForBelongingsNPC : MonoBehaviour
@@ -43,6 +50,13 @@ public class ReturnForBelongingsNPC : MonoBehaviour
     [Tooltip("Segundos entre la línea del bombero y el primer paso.")]
     [SerializeField] private float afterEscortDelay = 0.5f;
 
+    [Header("Nivel de riesgo")]
+    [Tooltip("Desde este nivel se ve en reposo (1 = N1). Antes, oculto.")]
+    [SerializeField] private int visibleFromStage = 1;
+    [Tooltip("Desde este nivel se le puede ayudar y pasa a su animación de alerta.\n" +
+             "-1 = el requiredStage de su HotspotData (Carlos 3, Doña María 4).")]
+    [SerializeField] private int interactiveFromStage = -1;
+
     private enum State { Idle, WaitingEscort, Agreeing, Walking, Arrived }
     private State _state = State.Idle;
     private float _timer;
@@ -52,6 +66,56 @@ public class ReturnForBelongingsNPC : MonoBehaviour
     private static readonly int SpeedParam = Animator.StringToHash("Speed");
     private static readonly int YesParam = Animator.StringToHash("Yes");
     private static readonly int IncorrectParam = Animator.StringToHash("Incorrect");
+    private static readonly int AlertParam = Animator.StringToHash("Alerta");
+
+    private void Awake()
+    {
+        // La visibilidad por nivel la maneja este script: HotspotController no debe apagar el hotspot.
+        // Se fija en Awake para que ya valga cuando corra el Start del controller.
+        controller.KeepVisible = true;
+    }
+
+    private void Start()
+    {
+        if (StageManager.Instance != null)
+        {
+            StageManager.Instance.OnStageChanged += OnStageChanged;
+            ApplyStage((int)StageManager.Instance.CurrentStage);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (StageManager.Instance != null) StageManager.Instance.OnStageChanged -= OnStageChanged;
+    }
+
+    private void OnStageChanged(StageManager.Stage previous, StageManager.Stage current) => ApplyStage((int)current);
+
+    private int InteractiveFrom =>
+        interactiveFromStage >= 0 ? interactiveFromStage
+        : controller.data != null && controller.data.requiredStage >= 0 ? controller.data.requiredStage
+        : visibleFromStage;
+
+    /// <summary>
+    /// Antes de visibleFromStage: oculto. Hasta InteractiveFrom: en reposo y sin poder tocarse.
+    /// Después: el flujo de ayuda. Una vez ayudado(a) ya no se toca (sigue su camino).
+    /// </summary>
+    private void ApplyStage(int stage)
+    {
+        if (_state != State.Idle) return;
+
+        bool visible = stage >= visibleFromStage;
+        if (gameObject.activeSelf != visible) gameObject.SetActive(visible);
+        if (!visible) return;
+
+        bool interactive = stage >= InteractiveFrom;
+        // Sin controller habilitado no está en ActiveHotspots (minimapa) y no se registra en el HUD;
+        // sin Collider el raycast de HotspotsActivator no lo encuentra.
+        controller.enabled = interactive;
+        if (controller.TryGetComponent(out Collider tapCollider)) tapCollider.enabled = interactive;
+        // Después de SetActive(true) el Animator vuelve a sus valores por defecto: siempre se reasigna.
+        if (HasParam(AlertParam, AnimatorControllerParameterType.Bool)) animator.SetBool(AlertParam, interactive);
+    }
 
     private void OnEnable()
     {
@@ -70,7 +134,7 @@ public class ReturnForBelongingsNPC : MonoBehaviour
     {
         if (_state != State.Idle) return;
         controller.enabled = false;
-        controller.KeepVisible = true; // el hotspot es solo N4: que no se oculte a mitad de camino
+        controller.KeepVisible = true; // ya lo es desde Awake; se deja por claridad
         // HotspotsActivator activa por raycast contra el Collider aunque el controller esté deshabilitado.
         if (controller.TryGetComponent(out Collider tapCollider)) tapCollider.enabled = false;
 
