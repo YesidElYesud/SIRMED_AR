@@ -329,6 +329,15 @@ namespace SIRMED.Gameplay.Hotspots
         // ── Proximidad ────────────────────────────────────────────────────────────
         public void SwitchState()
         {
+            // HotspotsActivator puede guardar este hotspot y llamarlo después de que un NPC ayudado
+            // lo deshabilitó (p. ej. Don Carlos tocado durante su diálogo): eso volvía a registrar
+            // el botón "Interactuar" y, sin OnDisable ni cambio de etapa que lo quitara, quedaba fijo.
+            if (!isActiveAndEnabled)
+            {
+                Debug.Log($"[Hotspot] SwitchState ignorado: '{name}' está deshabilitado.", this);
+                return;
+            }
+
             if (meshTransform != null && rotationSpeed != 0)
             {
                 _cts?.Cancel();
@@ -412,6 +421,12 @@ namespace SIRMED.Gameplay.Hotspots
         public void DispatchAction()
         {
             if (data == null) return;
+            // Deshabilitado (NPC ya ayudado, o fuera de su nivel interactivo): no se reabre su contenido.
+            if (!isActiveAndEnabled)
+            {
+                HotspotPromptButton.Instance?.UnregisterHotspot(this);
+                return;
+            }
 
             // La tarjeta informativa es parte del contenido: sale cada vez que se abre
             // (a diferencia de la trivia, que solo sale una vez).
@@ -594,7 +609,8 @@ namespace SIRMED.Gameplay.Hotspots
             }
 
             // Si el jugador sigue en rango y el hotspot permite re-activación, mostrar el botón
-            if (_isNearby && !(_interactOnce && _hasBeenVisited))
+            // (no si un NPC lo deshabilitó durante el diálogo: ya no se puede volver a abrir)
+            if (_isNearby && isActiveAndEnabled && !(_interactOnce && _hasBeenVisited))
                 HotspotPromptButton.Instance?.RegisterHotspot(this);
         }
 
