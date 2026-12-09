@@ -62,11 +62,14 @@ namespace SIRMED.Gameplay.Environment
     /// En el Editor nada de esto aplica: se usan todos los waypoints como antes.
     ///
     /// Varias rutas por escena (una cinta por calle/callejón, cada una hasta su punto de
-    /// encuentro): cada instancia valida y construye la suya. Solo se ve la ruta Active, la
-    /// más cercana al jugador (cambia cuando otra queda activeSwitchMargin m más cerca, así
-    /// que en un tramo compartido no salta). Instance es la primera registrada; All las lista.
+    /// encuentro): cada instancia valida y construye la suya. Al aparecer se ven todas; cuando
+    /// el jugador camina por una (queda ChooseMargin m más cerca de ella que de las demás) esa
+    /// queda elegida (Chosen) y las otras se desvanecen. Si se devuelve y toma otra, cambia
+    /// cuando la otra queda ActiveSwitchMargin m más cerca. Active = la elegida o, sin elegir,
+    /// la más cercana. Instance es la primera registrada; All las lista.
     /// La llegada y el pedido del hotspot de Ruta valen para todas (ArrivedAtAnyMeetingPoint,
-    /// Show()); los NPC usan NearestTo(su posición) para ir al punto de encuentro de su calle.
+    /// Show()); los NPC van por la ruta elegida por el jugador o, si aún no eligió, por la más
+    /// cercana a ellos (MeetingPointPath).
     /// </summary>
     [RequireComponent(typeof(SplineContainer))]
     [RequireComponent(typeof(MeshFilter))]
@@ -86,14 +89,22 @@ namespace SIRMED.Gameplay.Environment
         /// <summary>Punto de control alcanzado en cualquier ruta: (ruta, alcanzados, total).</summary>
         public static event System.Action<EvacuationRouteController, int, int> AnyCheckpointReached;
 
-        /// <summary>Metros que otra ruta debe quedar más cerca del jugador para pasar a ser la activa.</summary>
+        /// <summary>Metros que otra ruta debe quedar más cerca del jugador para cambiar la ruta elegida.</summary>
         public const float ActiveSwitchMargin = 8f;
+
+        /// <summary>
+        /// Metros que la ruta más cercana debe ganarle a la segunda para darla por elegida. Mayor
+        /// que la separación entre inicios cercanos (Santa Rita: ~7 m), para que pararse en el
+        /// inicio de una no la elija: hay que caminar por ella.
+        /// </summary>
+        public const float ChooseMargin = 10f;
 
         // Estado compartido entre rutas: la cinta es una sola experiencia aunque haya varias.
         private static bool s_shownByHotspot;
         private static bool s_arrived;
-        private static EvacuationRouteController s_active;
-        private static int s_activeFrame = -1;
+        private static EvacuationRouteController s_chosen;   // null = el jugador aún no eligió
+        private static EvacuationRouteController s_nearest;
+        private static int s_choiceFrame = -1;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -104,56 +115,127 @@ namespace SIRMED.Gameplay.Environment
             AnyCheckpointReached = null;
             s_shownByHotspot = false;
             s_arrived = false;
-            s_active = null;
-            s_activeFrame = -1;
+            s_chosen = null;
+            s_nearest = null;
+            s_choiceFrame = -1;
         }
 
         /// <summary>
-        /// La ruta que se muestra: la más cercana a la cámara, con margen (ActiveSwitchMargin)
-        /// para no saltar entre rutas que comparten tramo. Con una sola ruta es esa.
+        /// La ruta que el jugador eligió al caminar por ella; null mientras no eligió (entonces se
+        /// ven todas). Con una sola ruta es esa.
+        /// </summary>
+        public static EvacuationRouteController Chosen
+        {
+            // En escenas con showAllUntilChosen = false no hay elección del jugador (siempre la más
+            // cercana): null, para que los NPC sigan usando la ruta más cercana a ellos, como antes.
+            get { UpdateChoice(); return ShowAllUntilChosen() ? s_chosen : null; }
+        }
+
+        /// <summary>true mientras se muestran todas las rutas a la vez (aún sin elegir). El minimapa las dibuja todas.</summary>
+        public static bool ShowingAll
+        {
+            get { UpdateChoice(); return _all.Count > 1 && ShowAllUntilChosen() && s_chosen == null; }
+        }
+
+        /// <summary>
+        /// La ruta de referencia para el jugador: la elegida, o si aún no eligió, la más cercana
+        /// (sin margen). La usan el Director (desvío: distancia a la ruta más cercana) y el
+        /// minimapa (punto de encuentro). null solo si no hay rutas.
         /// </summary>
         public static EvacuationRouteController Active
         {
-            get
+            get { UpdateChoice(); return s_chosen != null ? s_chosen : s_nearest; }
+        }
+
+        // Una vez por frame. Mientras alguna cinta está visible: elige la ruta cuando el jugador
+        // queda ChooseMargin m más cerca de una que de las demás, y cambia de elegida si otra
+        // queda ActiveSwitchMargin m más cerca (se devolvió y tomó la otra calle). Con las cintas
+        // ocultas no elige (caminar cerca de una en N1 no debe dejarla elegida para N3).
+        private static void UpdateChoice()
+        {
+            if (s_choiceFrame == Time.frameCount) return;
+            s_choiceFrame = Time.frameCount;
+
+            if (s_chosen != null && !_all.Contains(s_chosen)) s_chosen = null;
+            if (_all.Count <= 1)
             {
-                if (s_activeFrame == Time.frameCount) return s_active;
-                s_activeFrame = Time.frameCount;
-
-                if (s_active != null && !_all.Contains(s_active)) s_active = null;
-                if (_all.Count <= 1)
-                {
-                    s_active = _all.Count == 1 ? _all[0] : null;
-                    return s_active;
-                }
-
-                Camera cam = Camera.main;
-                if (cam == null)
-                {
-                    if (s_active == null) s_active = Instance;
-                    return s_active;
-                }
-
-                Vector3 player = cam.transform.position;
-                EvacuationRouteController best = Closest(player, out float bestDistance);
-                if (best == null)
-                {
-                    if (s_active == null) s_active = Instance;
-                    return s_active;
-                }
-                if (s_active == null || best == s_active)
-                {
-                    s_active = best;
-                    return s_active;
-                }
-
-                float current = s_active.SelectionDistance(player);
-                if (bestDistance + ActiveSwitchMargin < current)
-                {
-                    Debug.Log($"[EvacRoute] Ruta activa: {best.name} a {bestDistance:F1} m (antes {s_active.name}, a {current:F1} m).", best);
-                    s_active = best;
-                }
-                return s_active;
+                s_chosen = s_nearest = _all.Count == 1 ? _all[0] : null;
+                return;
             }
+
+            Camera cam = Camera.main;
+            if (cam == null)
+            {
+                if (s_nearest == null) s_nearest = Instance;
+                return;
+            }
+
+            Vector3 player = cam.transform.position;
+            EvacuationRouteController best = null, second = null;
+            float bestDistance = float.PositiveInfinity, secondDistance = float.PositiveInfinity;
+            foreach (EvacuationRouteController route in _all)
+            {
+                float d = route.SelectionDistance(player);
+                if (d < bestDistance)
+                {
+                    second = best; secondDistance = bestDistance;
+                    best = route; bestDistance = d;
+                }
+                else if (d < secondDistance)
+                {
+                    second = route; secondDistance = d;
+                }
+            }
+            s_nearest = best != null ? best : (s_nearest != null ? s_nearest : Instance);
+            if (best == null) return;
+
+            // Escena con rutas que comparten calle (La Iguana): sin "todas a la vez"; la elegida
+            // es siempre la más cercana, como antes (si no, las cintas se apilan en el tramo común).
+            if (!ShowAllUntilChosen())
+            {
+                if (s_chosen == null) s_chosen = best;
+                else if (best != s_chosen && bestDistance + ActiveSwitchMargin < s_chosen.SelectionDistance(player))
+                {
+                    Debug.Log($"[EvacRoute] Ruta activa: {best.name} a {bestDistance:F1} m (antes {s_chosen.name}).", best);
+                    s_chosen = best;
+                }
+                return;
+            }
+
+            if (!AnyVisible()) return;
+
+            if (s_chosen == null)
+            {
+                if (bestDistance + ChooseMargin < secondDistance)
+                {
+                    s_chosen = best;
+                    Debug.Log($"[EvacRoute] Ruta elegida: {best.name} (a {bestDistance:F1} m; la siguiente, {second?.name}, a {secondDistance:F1} m). Se ocultan las demás.", best);
+                }
+                return;
+            }
+
+            if (best == s_chosen) return;
+            float current = s_chosen.SelectionDistance(player);
+            if (bestDistance + ActiveSwitchMargin < current)
+            {
+                Debug.Log($"[EvacRoute] Cambio de ruta: {best.name} a {bestDistance:F1} m (antes {s_chosen.name}, a {current:F1} m).", best);
+                s_chosen = best;
+            }
+        }
+
+        // Basta con que una ruta de la escena lo desactive para que toda la escena use "solo la más cercana".
+        private static bool ShowAllUntilChosen()
+        {
+            foreach (EvacuationRouteController route in _all)
+                if (!route.showAllUntilChosen) return false;
+            return true;
+        }
+
+        private static bool AnyVisible()
+        {
+            foreach (EvacuationRouteController route in _all)
+                if (route._isVisible) return true;
+            return false;
         }
 
         /// <summary>
@@ -234,6 +316,12 @@ namespace SIRMED.Gameplay.Environment
         /// <summary>Puntos de control intermedios (waypoints sin contar el primero ni el último).</summary>
         public int CheckpointCount => waypoints == null ? 0 : Mathf.Max(0, waypoints.Length - 2);
         public int CheckpointsReached { get; private set; }
+
+        [Header("Varias rutas en la escena")]
+        [Tooltip("true: al aparecer se ven todas las rutas y, al caminar por una, quedan solo esa. false: solo se ve " +
+                 "la más cercana (para escenas cuyas rutas comparten calle, como La Iguana, donde las cintas se " +
+                 "apilarían). Si una sola ruta de la escena lo tiene en false, vale para toda la escena.")]
+        public bool showAllUntilChosen = true;
 
         [Header("Visibilidad por nivel de riesgo (GDD §13)")]
         [Tooltip("Desde este nivel la ruta aparece sola. None = solo la abren los hotspots con activatesEvacuationRoute.")]
@@ -486,14 +574,18 @@ namespace SIRMED.Gameplay.Environment
 
         /// <summary>
         /// Pedido del hotspot de Ruta: deja visible la cinta en cualquier nivel hasta la llegada.
-        /// Vale para todas las rutas (se ve la activa), así que da lo mismo sobre cuál se llame.
+        /// Vale para todas las rutas (se ven todas hasta que el jugador elige una), así que da lo
+        /// mismo sobre cuál se llame. Tras una llegada vuelve a dejar elegir.
         /// </summary>
         public void Show()
         {
             s_shownByHotspot = true;
+            if (s_arrived && ShowAllUntilChosen()) s_chosen = null;
             s_arrived = false;
-            EvacuationRouteController active = Active;
-            if (active != null) active.ShowInternal();
+            UpdateChoice();
+            EvacuationRouteController chosen = s_chosen; // en modo "solo la más cercana" es esa
+            foreach (EvacuationRouteController route in _all)
+                if (chosen == null || chosen == route) route.ShowInternal();
         }
 
         private void ShowInternal()
@@ -528,7 +620,8 @@ namespace SIRMED.Gameplay.Environment
         // ── Visibilidad por nivel ─────────────────────────────────────────────────
         // Se ve si el hotspot de Ruta la pidió (en cualquier nivel, también si la pidió antes de
         // que la cinta estuviera construida) o si el nivel llegó a autoShowFromLevel; nunca tras
-        // llegar a un punto de encuentro (hasta bajar de nivel), y con varias rutas solo la activa.
+        // llegar a un punto de encuentro (hasta bajar de nivel). Con varias rutas se ven todas
+        // hasta que el jugador elige una caminando por ella (Chosen); desde ahí solo esa.
         private void UpdateLevelVisibility()
         {
             bool levelWants = false;
@@ -542,11 +635,17 @@ namespace SIRMED.Gameplay.Environment
                 if (!levelWants)
                 {
                     s_arrived = false;
-                    if (!s_shownByHotspot) ResetCheckpoints(); // ruta abierta por hotspot en N1/N2: conservar progreso
+                    if (!s_shownByHotspot)
+                    {
+                        ResetCheckpoints(); // ruta abierta por hotspot en N1/N2: conservar progreso
+                        s_chosen = null;    // sin cintas: la próxima vez se vuelve a elegir
+                    }
                 }
             }
 
-            bool wanted = !s_arrived && (s_shownByHotspot || levelWants) && Active == this;
+            UpdateChoice();
+            EvacuationRouteController chosen = s_chosen; // en modo "solo la más cercana" es esa
+            bool wanted = !s_arrived && (s_shownByHotspot || levelWants) && (chosen == null || chosen == this);
             if (wanted && !_isVisible) ShowInternal();
             else if (!wanted && _isVisible) HideInternal();
         }

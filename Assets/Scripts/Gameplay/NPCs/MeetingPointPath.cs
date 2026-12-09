@@ -28,6 +28,7 @@ namespace SIRMED.Gameplay.NPCs
         private int _index;
         private float _repathAt = -1f;
         private bool _subscribed;
+        private EvacuationRouteController _route;   // fijada en Build
 
         public int Count => _points.Count;
         public int Index => _index;
@@ -46,8 +47,16 @@ namespace SIRMED.Gameplay.NPCs
             _index = 0;
             _points.Clear();
 
-            // Con varias rutas, la de su calle (la más cercana): termina en su punto de encuentro.
-            EvacuationRouteController route = EvacuationRouteController.NearestTo(from);
+            // Con varias rutas: la que eligió el jugador (así llegan al mismo punto de encuentro);
+            // si aún no eligió, la de su calle (la más cercana al NPC). Queda fija para toda la
+            // caminata, también al rehacer el camino tras recalibrar (con inicios a pocos metros,
+            // la más cercana podría cambiar por la deriva de las anclas).
+            EvacuationRouteController route = EvacuationRouteController.Chosen;
+            if (route == null) route = EvacuationRouteController.NearestTo(from);
+            _route = route;
+            if (route != null)
+                Debug.Log($"[NPC] Camino al punto de encuentro por {route.name} " +
+                          $"({(EvacuationRouteController.Chosen != null ? "ruta elegida por el jugador" : "la más cercana al NPC")}).");
             if (route == null || !route.TryGetPathToMeetingPoint(from, _points))
             {
                 _points.Clear();
@@ -104,7 +113,7 @@ namespace SIRMED.Gameplay.NPCs
         {
             if (_repathAt < 0f || Time.time < _repathAt || Finished) return;
 
-            EvacuationRouteController route = EvacuationRouteController.NearestTo(from);
+            EvacuationRouteController route = _route != null ? _route : EvacuationRouteController.NearestTo(from);
             if (route == null || !route.TryGetPathToMeetingPoint(from, _scratch))
             {
                 _repathAt = Time.time + RepathDelay; // anclas aún sin resolver: reintentar

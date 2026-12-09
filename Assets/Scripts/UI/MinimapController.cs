@@ -433,24 +433,29 @@ namespace SIRMED.UI
         // ── Ruta + punto de encuentro ─────────────────────────────────────────────
         private void RefreshRoute(bool show)
         {
+            // Con varias rutas: todas mientras el jugador no elige una (igual que las cintas);
+            // después, solo la elegida. El punto de encuentro es el de Active (elegida o más cercana).
             EvacuationRouteController route = EvacuationRouteController.Active;
-            IReadOnlyList<Vector3> points = null;
-            bool hasRoute = show && route != null && routeDotPrefab != null && dotsContainer != null &&
-                            route.TryGetSampledPoints(routeDotSpacing, out points);
+            bool all = EvacuationRouteController.ShowingAll;
 
             float radiusPx = radarArea.rect.width * 0.5f;
             float maxPx = radiusPx - edgePaddingPx;
             Vector3 camPos = _playerCamera.position;
 
             int used = 0;
-            if (hasRoute)
+            if (show && routeDotPrefab != null && dotsContainer != null)
             {
-                foreach (Vector3 p in points)
+                foreach (EvacuationRouteController r in EvacuationRouteController.All)
                 {
-                    Vector2 px = ToRadar(p - camPos, radiusPx);
-                    if (px.magnitude > maxPx) continue; // la ruta solo se dibuja dentro del radar
-                    RectTransform dot = GetRouteDot(used++);
-                    dot.anchoredPosition = px;
+                    if (!all && r != route) continue;
+                    if (!r.TryGetSampledPoints(routeDotSpacing, out IReadOnlyList<Vector3> points)) continue;
+                    foreach (Vector3 p in points)
+                    {
+                        Vector2 px = ToRadar(p - camPos, radiusPx);
+                        if (px.magnitude > maxPx) continue; // la ruta solo se dibuja dentro del radar
+                        RectTransform dot = GetRouteDot(used++);
+                        dot.anchoredPosition = px;
+                    }
                 }
             }
             for (int i = used; i < _routeDots.Count; i++)

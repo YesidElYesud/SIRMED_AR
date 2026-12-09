@@ -1154,6 +1154,7 @@ MonoBehaviour:
   hideRadius: 4
   checkpointRadius: 6
   minCheckpointsForArrival: 1
+  showAllUntilChosen: 0
   autoShowFromLevel: 3
   ribbonWidth: 0.5
   heightOffset: -1.25
@@ -12547,6 +12548,7 @@ MonoBehaviour:
   hideRadius: 4
   checkpointRadius: 6
   minCheckpointsForArrival: 1
+  showAllUntilChosen: 0
   autoShowFromLevel: 3
   ribbonWidth: 0.5
   heightOffset: -1.25
@@ -13516,6 +13518,7 @@ MonoBehaviour:
   hideRadius: 4
   checkpointRadius: 6
   minCheckpointsForArrival: 1
+  showAllUntilChosen: 0
   autoShowFromLevel: 3
   ribbonWidth: 0.5
   heightOffset: -1.25
@@ -14686,6 +14689,7 @@ MonoBehaviour:
   hideRadius: 4
   checkpointRadius: 6
   minCheckpointsForArrival: 1
+  showAllUntilChosen: 0
   autoShowFromLevel: 3
   ribbonWidth: 0.5
   heightOffset: -1.25
@@ -15320,6 +15324,7 @@ MonoBehaviour:
   hideRadius: 4
   checkpointRadius: 6
   minCheckpointsForArrival: 1
+  showAllUntilChosen: 0
   autoShowFromLevel: 3
   ribbonWidth: 0.5
   heightOffset: -1.25
