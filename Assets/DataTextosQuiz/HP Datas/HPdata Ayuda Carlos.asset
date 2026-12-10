@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: HPdata Ayuda Carlos
   m_EditorClassIdentifier: Assembly-CSharp::SIRMED.Gameplay.Hotspots.HotspotData
   title: Vecino que se acerca a la quebrada
-  description: 'Ayuda comunitaria. (Texto temporal: requiere NpcDialoguePanel en
-    la escena.)'
+  description: 'Ayuda comunitaria.'
   descriptionByLevel: []
   icon: {fileID: 0}
   iconByLevel: []

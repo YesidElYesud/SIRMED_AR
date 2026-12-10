@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: HPdata Ayuda Perro
   m_EditorClassIdentifier: Assembly-CSharp::SIRMED.Gameplay.Hotspots.HotspotData
   title: "Perro sin acompa\xF1ante cerca de la ruta"
-  description: 'Ayuda comunitaria. (Texto temporal: requiere NpcDialoguePanel en
-    la escena.)'
+  description: 'Ayuda comunitaria.'
   descriptionByLevel: []
   icon: {fileID: 0}
   iconByLevel: []

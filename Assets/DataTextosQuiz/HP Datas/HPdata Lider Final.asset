@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: HPdata Lider Final
   m_EditorClassIdentifier: Assembly-CSharp::SIRMED.Gameplay.Hotspots.HotspotData
   title: "L\xEDder comunitario"
-  description: "El liderazgo comunitario facilita la comunicaci\xF3n, la preparaci\xF3n y una respuesta organizada ante una alerta. (Texto temporal.)"
+  description: "El liderazgo comunitario facilita la comunicaci\xF3n, la preparaci\xF3n y una respuesta organizada ante una alerta."
   icon: {fileID: 0}
   actionType: 2
   cinematicClip: {fileID: 0}

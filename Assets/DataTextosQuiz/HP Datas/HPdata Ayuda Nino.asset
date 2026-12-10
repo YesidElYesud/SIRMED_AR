@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: HPdata Ayuda Nino
   m_EditorClassIdentifier: Assembly-CSharp::SIRMED.Gameplay.Hotspots.HotspotData
   title: "Ni\xF1o separado de su acompa\xF1ante"
-  description: "Ayuda comunitaria. (Texto temporal: requiere NpcDialoguePanel en la escena.)"
+  description: "Ayuda comunitaria."
   icon: {fileID: 0}
   actionType: 2
   cinematicClip: {fileID: 0}

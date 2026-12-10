@@ -15,7 +15,7 @@ MonoBehaviour:
   title: Sirena del SAT
   description: "La sirena del SAT avisa a la comunidad cuando cambia el nivel de
     alerta. Si la escuchas, atiende la informaci\xF3n oficial y act\xFAa seg\xFAn
-    el nivel de alerta. (Texto temporal.)"
+    el nivel de alerta."
   descriptionByLevel:
   - "La sirena de alerta temprana emite se\xF1ales sonoras para advertir sobre posibles
     crecientes o inundaciones. Indica el nivel de riesgo y las acciones necesarias:
@@ -28,7 +28,7 @@ MonoBehaviour:
     Se recomienda evitar la quebrada, mantenerse atento y prepararse para evacuar
     si aumenta el nivel del agua."
   - "La sirena suena de forma continua. Significa evacuaci\xF3n: sigue la ruta hacia
-    el punto de encuentro sin detenerte.\n(Texto temporal.)"
+    el punto de encuentro sin detenerte."
   icon: {fileID: 0}
   iconByLevel:
   - {fileID: 21300000, guid: fbfc905e8751e9249bd25992d6ff34c0, type: 3}

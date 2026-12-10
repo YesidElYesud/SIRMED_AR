@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: HPdata Ayuda Gato
   m_EditorClassIdentifier: Assembly-CSharp::SIRMED.Gameplay.Hotspots.HotspotData
   title: "Gato sin acompa\xF1ante cerca de la ruta"
-  description: 'Ayuda comunitaria. (Texto temporal: requiere NpcDialoguePanel en
-    la escena.)'
+  description: 'Ayuda comunitaria.'
   descriptionByLevel: []
   icon: {fileID: 0}
   iconByLevel: []

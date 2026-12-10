@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: HPdata Ayuda PersonaMayor
   m_EditorClassIdentifier: Assembly-CSharp::SIRMED.Gameplay.Hotspots.HotspotData
   title: "Persona mayor desorientada"
-  description: "Ayuda comunitaria. (Texto temporal: requiere NpcDialoguePanel en la escena.)"
+  description: "Ayuda comunitaria."
   icon: {fileID: 0}
   actionType: 2
   cinematicClip: {fileID: 0}
