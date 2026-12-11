@@ -90,6 +90,8 @@ MonoBehaviour:
     loftMulty: 1
     loftCurveDepth: 1
     loftCurvePower: 10
+    waterStainMulti: 0
+    waterStainAlpha: 0
     transitionDuration: 1
   - stageName: Etapa1
     ambientMode: 0
@@ -135,6 +137,8 @@ MonoBehaviour:
     loftMulty: 1
     loftCurveDepth: 1
     loftCurvePower: 10
+    waterStainMulti: 0
+    waterStainAlpha: 0
     transitionDuration: 1.5
   - stageName: Etapa2
     ambientMode: 0
@@ -184,6 +188,8 @@ MonoBehaviour:
     loftMulty: 1.1666666
     loftCurveDepth: 2
     loftCurvePower: 10
+    waterStainMulti: 0.33333334
+    waterStainAlpha: 0.33333334
     transitionDuration: 2
   - stageName: Etapa3
     ambientMode: 0
@@ -233,6 +239,8 @@ MonoBehaviour:
     loftMulty: 1.3333333
     loftCurveDepth: 3
     loftCurvePower: 10
+    waterStainMulti: 0.6666667
+    waterStainAlpha: 0.6666667
     transitionDuration: 1
   - stageName: Etapa4
     ambientMode: 0
@@ -282,6 +290,8 @@ MonoBehaviour:
     loftMulty: 1.5
     loftCurveDepth: 4
     loftCurvePower: 10
+    waterStainMulti: 1
+    waterStainAlpha: 1
     transitionDuration: 0.8
   sunLight: {fileID: 0}
   clouds: {fileID: 2100000, guid: 4c8faad00fb9c9745af321ee770f031e, type: 2}
@@ -291,6 +301,7 @@ MonoBehaviour:
   wetFloor: {fileID: 2100000, guid: 8349e6fd801ad8544886578e7fa291cb, type: 2}
   river: {fileID: 2100000, guid: 53764f87e0caf24468c536c1471995e3, type: 2}
   riverLoft: {fileID: 0}
+  waterStain: {fileID: 2100000, guid: c1d3719ccc569744b994b437fc18a77d, type: 2}
   volumePriority: 10
   debugLogs: 0
 --- !u!114 &6146727907208788699

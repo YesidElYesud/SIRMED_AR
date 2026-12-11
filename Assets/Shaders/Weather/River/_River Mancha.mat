@@ -24,7 +24,8 @@ Material:
   m_Shader: {fileID: -6465566751694194690, guid: 6de747f9102d55544904845c5eaac6a1, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
+  m_ValidKeywords:
+  - _ALPHA2
   m_InvalidKeywords:
   - _ENUM_1_A
   - _ENUM_A
@@ -78,7 +79,9 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Alpha: 0.525
+    - _ALPHA2: 1
+    - _Aclip: 0.0001
+    - _Alpha: 1
     - _AlphaClip: 0
     - _AlphaToMask: 0
     - _Blend: 0
@@ -92,6 +95,7 @@ Material:
     - _DstBlendAlpha: 0
     - _ENUM: 0
     - _ENUM_1: 0
+    - _Far_plane_Fade: 10
     - _Far_plane_fade: 2
     - _Flat_Color: 0.5
     - _Flat_Lerp: 0
@@ -99,7 +103,7 @@ Material:
     - _LOD: 5
     - _MOVE: 1
     - _Metallic: 0
-    - _Multi: 4
+    - _Multi: 1
     - _Normal1: 0.4
     - _Normal2: 0.5
     - _QueueControl: 0
@@ -112,14 +116,16 @@ Material:
     - _Surface: 0
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
+    - _Yadd: 0
     - _ZTest: 4
     - _ZWrite: 1
     - _ZWriteControl: 0
     m_Colors:
     - _Color: {r: 0.75, g: 0.50261784, b: 0, a: 1}
     - _Color2: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
-    - _Speed1: {r: 0.017, g: -0.1, b: 0, a: 0}
-    - _Speed2: {r: 0.01, g: -0.13, b: 0, a: 0}
-    - _Tiling: {r: 0.25, g: 0.75, b: 0, a: 0}
+    - _Speed1: {r: 0.017, g: -0.023, b: 0, a: 0}
+    - _Speed2: {r: 0.01, g: 0, b: 0, a: 0}
+    - _Tiling: {r: 1, g: 2, b: 0, a: 0}
+    - _Vector2: {r: 93.5, g: 2.5, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

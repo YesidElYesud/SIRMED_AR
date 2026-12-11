@@ -187,6 +187,8 @@ namespace SIRMED.Managers
             public float loftMulty;
             public float loftCurveDepth;
             [Range(1, 10)] public float loftCurvePower;
+            public float waterStainMulti;
+            public float waterStainAlpha;
 
             // ── Transición ────────────────────────────────────────────────────────
             [Header("Transición")]
@@ -217,6 +219,7 @@ namespace SIRMED.Managers
         public Material wetFloor;
         public Material river;
         public LoftRoadBehaviour riverLoft;
+        public Material waterStain;
 
         [Header("Post-processing")]
         [Tooltip("Prioridad de los Volumes por etapa (por encima de cualquier Volume global de la escena).")]
@@ -260,8 +263,6 @@ namespace SIRMED.Managers
             Instance = this;
             //DontDestroyOnLoad(gameObject);
 
-            Screen.sleepTimeout = SleepTimeout.NeverSleep;
-
             CreateStageVolumes();
         }
 
@@ -287,7 +288,7 @@ namespace SIRMED.Managers
         {
             // ── River ─────────────────────────────────────────────────────────────
             accumulatedTime += Time.deltaTime * targetSpeedMultiplier;
-            river.SetFloat(_RiverTime, accumulatedTime);
+            Shader.SetGlobalFloat(_RiverTime, accumulatedTime);
         }
 
         // ── Reacción al cambio de etapa ───────────────────────────────────────────
@@ -689,6 +690,9 @@ namespace SIRMED.Managers
             float startLoftCurveDepth = riverLoft.CurveDepth;
             float startLoftCurvePower = riverLoft.CurvePower;
 
+            float startWaterStainPower = waterStain.GetFloat("_Multi");
+            float startWaterStainAlpha = waterStain.GetFloat("_Alpha");
+
             float elapsed = 0f;
             while (elapsed < target.transitionDuration)
             {
@@ -706,6 +710,9 @@ namespace SIRMED.Managers
                 riverLoft.WidthMultiplier = Mathf.Lerp(startRiverLoftMulty, target.loftMulty, t);
                 riverLoft.CurveDepth = Mathf.Lerp(startLoftCurveDepth, target.loftCurveDepth, t);
                 riverLoft.CurvePower = Mathf.Lerp(startLoftCurvePower, target.loftCurvePower, t);
+
+                waterStain.SetFloat("_Multi", Mathf.Lerp(startWaterStainPower, target.waterStainMulti, t));
+                waterStain.SetFloat("_Alpha", Mathf.Lerp(startWaterStainAlpha, target.waterStainAlpha, t));
 
                 await UniTask.Yield(cancellationToken: _cts.Token);
             }

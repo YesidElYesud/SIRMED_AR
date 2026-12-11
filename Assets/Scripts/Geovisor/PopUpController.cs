@@ -54,6 +54,11 @@ public class PopUpController : MonoBehaviour
         FadeOut().Forget();
     }
 
+    public void PlayIntroVideo()
+    {
+        VideoIntroController.instance.PlayVideo();
+    }
+
     public void OpenScene()
     {
         SceneManager.LoadScene(sceneName);
