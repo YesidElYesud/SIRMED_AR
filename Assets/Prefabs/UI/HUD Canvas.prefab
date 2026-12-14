@@ -30420,13 +30420,13 @@ MonoBehaviour:
   description: {fileID: 1196536356608367205}
   descriptionText: {fileID: 2395668461901132452}
   riskTexts:
-  - El clima es soleado o ligeramente nublado. El caudal de los rios o canales cercanos
-    es normal y seguro.
+  - "El clima es soleado o ligeramente nublado. El caudal de los r\xEDos o canales cercanos
+    es normal y seguro."
   - Se ha detectado lluvia ligera en el sector. Puedes continuar con tus actividades
     pero mantente alerta.
-  - "Se presenta lluvia moderada. El nivel de la quebrada ha aumentado. Evitar acercarte
-    a causes o zonas bajas. Mantente atento a la alarma y prep\xE1rate para evacuar."
-  - Evacua de inmediato a un punto de encuentro seguro.
+  - "Se presenta lluvia moderada. El nivel de la quebrada ha aumentado. Evita acercarte
+    a cauces o zonas bajas. Mantente atento a la alarma y prep\xE1rate para evacuar."
+  - "Evac\xFAa de inmediato a un punto de encuentro seguro."
   pulseSpeedN3: 0.5
   pulseSpeedN4: 1.5
   pulseAmplitude: 0.02
@@ -30824,8 +30824,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: El clima es soleado o ligeramente nublado. El caudal de los rios o canales
-    cercanos es normal y seguro.
+  m_text: "El clima es soleado o ligeramente nublado. El caudal de los r\xEDos o canales
+    cercanos es normal y seguro."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2a89f30a00e12554298170bc475009bd, type: 2}
   m_sharedMaterial: {fileID: 7579160854390193405, guid: 2a89f30a00e12554298170bc475009bd, type: 2}
@@ -42601,7 +42601,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Panel de recalibrac\xF3n de los elementos flotantes en pantalla para la
+  m_text: "Panel de recalibraci\xF3n de los elementos flotantes en pantalla para la
     experiencia AR"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5810066574caee844b111d84f44652c9, type: 2}
@@ -54015,9 +54015,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 10061742033206098, guid: ea08100814d374941a3d82a1576e67ce, type: 3}
       propertyPath: m_text
-      value: 'Si
-
-'
+      value: "S\xED\n"
       objectReference: {fileID: 0}
     - target: {fileID: 10061742033206098, guid: ea08100814d374941a3d82a1576e67ce, type: 3}
       propertyPath: m_fontSize

@@ -71,17 +71,30 @@ namespace SIRMED.Gameplay.Hotspots
         // ── Contenido base ────────────────────────────────────────────────────────
         [Header("Contenido")]
         [Tooltip("Título principal del hotspot")]
-        public string title = "Hotspot";
+        public string title = DefaultTitle;
 
         [Tooltip("Descripción o información a mostrar (usado en InfoPanel)")]
         [TextArea(3, 8)]
-        public string description = "Información del hotspot.";
+        public string description = DefaultDescription;
 
         [Tooltip("Opcional: descripción según el nivel de riesgo activo (índice 0 = N1 … 3 = N4).\n" +
                  "Vacío o sin texto para ese nivel = se usa 'description'. Ej.: la Sirena explica\n" +
                  "qué significa su sonido en cada nivel (checklist M03).")]
         [TextArea(2, 6)]
         public string[] descriptionByLevel;
+
+        public const string DefaultTitle = "Hotspot";
+        public const string DefaultDescription = "Información del hotspot.";
+
+        /// <summary>
+        /// True si el panel principal quedó con los textos por defecto (nadie escribió
+        /// su contenido). Con tarjeta informativa, HotspotController lo salta y abre la
+        /// tarjeta directamente (defecto 2 de la prueba en teléfono del 13-dic-2026).
+        /// </summary>
+        public bool HasDefaultMainText =>
+            (string.IsNullOrWhiteSpace(title) || title == DefaultTitle) &&
+            (string.IsNullOrWhiteSpace(description) || description == DefaultDescription) &&
+            (descriptionByLevel == null || System.Array.TrueForAll(descriptionByLevel, string.IsNullOrEmpty));
 
         /// <summary>Descripción para 'level': la de descriptionByLevel si tiene texto, si no description.</summary>
         public string GetDescriptionFor(RiskLevel level)

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: caccdb802bd40ce42a70a8fa140c26d2, type: 3}
   m_Name: HPdata Trivias
   m_EditorClassIdentifier: Assembly-CSharp::SIRMED.Gameplay.Hotspots.HotspotData
-  title: Hotspot
-  description: "Informaci\xF3n del hotspot."
+  title: Trivia
+  description: Ya respondiste la pregunta de este punto.
   descriptionByLevel: []
   icon: {fileID: 0}
   actionType: 0

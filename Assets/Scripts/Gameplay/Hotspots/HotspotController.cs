@@ -543,6 +543,16 @@ namespace SIRMED.Gameplay.Hotspots
         // ── Panel informativo ─────────────────────────────────────────────────────
         private void OpenInfoPanel()
         {
+            // Sin contenido propio pero con tarjeta (p. ej. Punto de encuentro): no mostrar
+            // "Hotspot / Información del hotspot."; ClosePanel() abre la tarjeta y sigue
+            // el flujo normal (trivia, ruta, fin de juego).
+            if (data.HasDefaultMainText && ShouldShowInfoCard())
+            {
+                _isPanelOpen = true;
+                ClosePanel();
+                return;
+            }
+
             if (uiPanel == null) return;
             _isPanelOpen = true;
             _isInfoPanelOpen = true;
