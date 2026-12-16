@@ -16,7 +16,7 @@ MonoBehaviour:
   sceneReferences:
   - sceneName: SAT_BugaAltavista
     id: 32
-  - sceneName: SAT_Cantera
+  - sceneName: SAT_CanteraSur
     id: -1
   - sceneName: SAT_GuamoAltavista
     id: 26
@@ -26,7 +26,7 @@ MonoBehaviour:
     id: -1
   - sceneName: SAT_LaIguana
     id: 17
-  - sceneName: SAT_LaPaz
+  - sceneName: SAT_SantaLucia
     id: 42
   - sceneName: SAT_LasEstancias
     id: 21

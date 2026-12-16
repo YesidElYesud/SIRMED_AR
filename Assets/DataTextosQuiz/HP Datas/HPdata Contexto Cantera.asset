@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: caccdb802bd40ce42a70a8fa140c26d2, type: 3}
   m_Name: HPdata Contexto Cantera
   m_EditorClassIdentifier: Assembly-CSharp::SIRMED.Gameplay.Hotspots.HotspotData
-  title: "Contexto histórico — SAT La Cantera"
+  title: "Contexto histórico — SAT La Cantera Sur"
   description: "Informaci\xF3n del hotspot."
   icon: {fileID: 0}
   actionType: 4
