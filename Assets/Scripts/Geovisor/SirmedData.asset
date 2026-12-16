@@ -36,6 +36,10 @@ MonoBehaviour:
     id: 16
   - sceneName: SAT_SantaRita
     id: 2
+  - sceneName: SAT_Sinai
+    id: -1
+  - sceneName: SAT_CorazonLosTanques
+    id: 41
   data:
     statusCode: 200
     layer:
